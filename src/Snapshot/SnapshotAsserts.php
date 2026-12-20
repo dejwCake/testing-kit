@@ -17,10 +17,12 @@ use const LIBXML_NOWARNING;
  */
 trait SnapshotAsserts
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     public function removeWhitespaceInEmptyRows(string $mainContent): string
     {
         $tmp = explode("\n", $mainContent);
-        $tmp = array_map(static fn (string $line) => rtrim($line), $tmp);
+        $tmp = array_map(static fn (string $line) => rtrim($line, self::TRIMMED_CHARACTERS), $tmp);
 
         return implode("\n", $tmp);
     }

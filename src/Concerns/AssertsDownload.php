@@ -12,6 +12,8 @@ use Illuminate\Testing\TestResponse;
  */
 trait AssertsDownload
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     public function assertDownload(TestResponse $response, ?string $filename = null): void
     {
         $contentDisposition = explode(';', (string) $response->headers->get('content-disposition'));
@@ -25,7 +27,7 @@ trait AssertsDownload
 
     private function assertContentDispositionType(string $type): void
     {
-        $type = trim($type);
+        $type = trim($type, self::TRIMMED_CHARACTERS);
         if ($type !== 'attachment' && $type !== 'inline') {
             self::fail(
                 'Response does not offer a file download.' . PHP_EOL .
@@ -44,7 +46,7 @@ trait AssertsDownload
         }
 
         $parts = explode('=', $contentDisposition[1]);
-        $key = trim($parts[0]);
+        $key = trim($parts[0], self::TRIMMED_CHARACTERS);
 
         if ($key !== 'filename') {
             self::fail(
