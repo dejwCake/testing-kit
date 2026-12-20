@@ -12,7 +12,7 @@ jobs:
     name: PHPCS
     runs-on: ubuntu-latest
     container:
-      image: dejwcake/phpqa8.5:1
+      image: dejwcake/phpqa8.6:1
     steps:
       - uses: actions/checkout@v5
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -23,7 +23,7 @@ jobs:
     name: PHPCS Compatibility
     runs-on: ubuntu-latest
     container:
-      image: dejwcake/phpqa8.5:1
+      image: dejwcake/phpqa8.6:1
     steps:
       - uses: actions/checkout@v5
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -34,7 +34,7 @@ jobs:
     name: PHPStan
     runs-on: ubuntu-latest
     container:
-      image: dejwcake/phpqa8.5:1
+      image: dejwcake/phpqa8.6:1
     steps:
       - uses: actions/checkout@v5
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -45,7 +45,7 @@ jobs:
     name: PHPMD
     runs-on: ubuntu-latest
     container:
-      image: dejwcake/phpqa8.5:1
+      image: dejwcake/phpqa8.6:1
     steps:
       - uses: actions/checkout@v5
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -57,11 +57,19 @@ jobs:
           exit $status
 
   tests:
-    name: Tests
+    name: Tests (PHP ${{ matrix.php }})
     needs: [phpcs, phpcs-compatibility, phpstan, phpmd]
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.5'
+            image: dejwcake/php8.5:2
+          - php: '8.6'
+            image: dejwcake/php8.6:1
     container:
-      image: dejwcake/php8.5:1
+      image: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v5
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"

@@ -1,11 +1,11 @@
 services:
   test:
-    image: dejwcake/php8.5:1
+    image: dejwcake/php8.6:1
     volumes:
       - .:/var/www/html:delegated
 
   php-qa:
-    image: dejwcake/phpqa8.5:1
+    image: dejwcake/phpqa8.6:1
     volumes:
       - .:/var/www/html:delegated
 
