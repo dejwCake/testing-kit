@@ -62,8 +62,23 @@ trait SnapshotAsserts
         $mainContent = $this->change($mainContent, '/id="([0-9a-zA-Z]*)"/', 'id="id%d"');
         $mainContent = $this->change($mainContent, '/\?id=([0-9a-zA-Z]*)"/', '?id=id%d"');
         $mainContent = $this->change($mainContent, '/"id":"([0-9a-zA-Z]*)"/', '"id":"id%d"');
+        $mainContent = $this->change(
+            $mainContent,
+            '/&quot;id&quot;:&quot;([0-9a-zA-Z]*)&quot;/',
+            '&quot;id&quot;:&quot;id%d&quot;',
+        );
         $mainContent = $this->change($mainContent, '/"checksum":"([0-9a-zA-Z]*)"/', '"checksum":"checksum%d"');
+        $mainContent = $this->change(
+            $mainContent,
+            '/&quot;checksum&quot;:&quot;([0-9a-zA-Z]*)&quot;/',
+            '&quot;checksum&quot;:&quot;checksum%d&quot;',
+        );
         $mainContent = $this->change($mainContent, '/"htmlHash":"([0-9a-zA-Z]*)"/', '"htmlHash":"htmlHash%d"');
+        $mainContent = $this->change(
+            $mainContent,
+            '/&quot;htmlHash&quot;:&quot;([0-9a-zA-Z]*)&quot;/',
+            '&quot;htmlHash&quot;:&quot;htmlHash%d&quot;',
+        );
 
         // Inertia serialises its asset version into the page object, and that version is
         // a hash of the Vite manifest. Without this, every snapshot of an Inertia page
