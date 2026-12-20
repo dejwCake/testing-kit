@@ -99,6 +99,5 @@ A change is done when phpcs, phpstan, phpmd and the test suite are green.
 
 ## Versioning
 
-The package is on **2.x** and stays there through the Laravel 13 / PHP 8.5 upgrade — don't add
-v3 upgrade sections or bump the `branch-alias`. There is no `UPGRADE.md`;
-consumer-facing changes go in the release notes.
+The package is on **1.x** (branch `v1`, tags `1.x.y`) — don't add v2 upgrade sections. There is
+no `UPGRADE.md`; consumer-facing changes go in the release notes.
