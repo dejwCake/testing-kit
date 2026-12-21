@@ -28,7 +28,7 @@
         "nyholm/psr7": "^1.8",
         "spatie/phpunit-snapshot-assertions": "^5.4",
         "symfony/psr-http-message-bridge": "^8.1",
-        "zircote/swagger-php": "^6.5"
+        "zircote/swagger-php": "^7.15"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",

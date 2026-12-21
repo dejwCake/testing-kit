@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace DejwCake\TestingKit\Tests\Feature\OpenApi\Util;
+namespace DejwCake\TestingKit\Tests\Feature\OpenApi\RoutePaths;
 
-use DejwCake\TestingKit\OpenApi\Util;
+use DejwCake\TestingKit\OpenApi\RoutePaths;
 use DejwCake\TestingKit\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -16,7 +16,7 @@ final class DeterminePossiblePathsTest extends TestCase
     #[DataProvider('cases')]
     public function testDeterminesPossiblePaths(string $path, array $expected): void
     {
-        self::assertSame($expected, Util::determinePossiblePaths($path));
+        self::assertSame($expected, RoutePaths::determinePossiblePaths($path));
     }
 
     /**

@@ -54,7 +54,7 @@ trait OpenApiValidationTrait
             self::fail(sprintf('Route for `%s` not found.', $routeName));
         }
 
-        $paths = Util::determinePossiblePaths($route->uri());
+        $paths = RoutePaths::determinePossiblePaths($route->uri());
         if (count($paths) === 0) {
             self::fail(sprintf('Operation path for route `%s` not found.', $routeName));
         }

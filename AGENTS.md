@@ -20,7 +20,8 @@ consumer usage.
   Eloquent factories; deterministic attributes so snapshots stay stable.
 - `src/Snapshot/` — `HtmlDriver` and `SnapshotAsserts` (normalises UUIDs, random ids, CSRF
   values, Vite tags and the Inertia asset `version`).
-- `src/OpenApi/` — `OpenApiValidationTrait`, `Util` (swagger-php DSL helper).
+- `src/OpenApi/` — `OpenApiValidationTrait`, `RoutePaths` (optional route parameters → OpenAPI
+  paths), `Util` (deprecated swagger-php annotation helper, removed in 2.0).
 - `src/Attributes/Context.php` — `#[Context(user: 'customer'|'admin-user'|'anonymous')]`,
   method-level overrides class-level.
 
@@ -86,8 +87,10 @@ A change is done when phpcs, phpstan, phpmd and the test suite are green.
   circular bootstrap order.
 - A new trait that calls host methods needs `@phpstan-require-extends` (the framework
   `TestCase`, or `Functional\TestCase` when it calls `actingAs*`).
-- `Util`'s phpmd complexity is accepted in `phpmd.baseline.xml` — it mirrors the upstream
-  swagger-php DSL; don't refactor it unless that API forces it.
+- `Util` is deprecated and kept only for 1.x compatibility: it is built on swagger-php's
+  `OpenApi\Annotations`, deprecated in swagger-php 7 and removed in 8, and nothing uses it. Its
+  phpmd complexity is accepted in `phpmd.baseline.xml` and its annotation deprecations are ignored
+  in `phpstan.neon`; don't change it, delete it in 2.0.
 - `assertValidOpenApiResponseForRoute` prefixes `/` to Laravel's slash-less route URI.
 - Byte-stable snapshots need the frozen Carbon *and* the deterministic admin user (id 123); pin
   `created_by_admin_user_id` / `updated_by_admin_user_id` when several admins exist.

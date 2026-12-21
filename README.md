@@ -7,7 +7,7 @@ Testing Kit is a Laravel package that provides reusable testing infrastructure f
 - `Context` PHP attribute for declarative `customer | admin-user | anonymous` setup per test method or class
 - `UserFactory` and `AdminUserFactory` with the underlying model class pluggable via config (constructor-injected `Hasher`); `AdminUserFactory` also assigns the configured admin role
 - HTML snapshot driver and `SnapshotAsserts` trait for view snapshot testing
-- `OpenApiValidationTrait` and helper `Util` for asserting responses against an OpenAPI spec
+- `OpenApiValidationTrait` for asserting responses against an OpenAPI spec
 
 This package is part of [Craftable](https://github.com/dejwCake/craftable) (`dejwCake/craftable`), an administration starter kit for Laravel.
 
