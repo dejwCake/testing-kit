@@ -6,7 +6,7 @@ namespace DejwCake\TestingKit\OpenApi;
 
 use function count;
 
-final class RoutePaths
+final readonly class RoutePaths
 {
     /**
      * @return array<string>
@@ -75,7 +75,7 @@ final class RoutePaths
             $segment = array_pop($invalidSegments);
             $prefix = self::joinPath(
                 $prefix,
-                str_ends_with($segment, '?}') ? substr($segment, 0, -2) . '}' : $segment,
+                str_ends_with($segment, '?}') ? sprintf('%s}', substr($segment, 0, -2)) : $segment,
             );
         }
 
@@ -93,7 +93,7 @@ final class RoutePaths
 
         while (count($optionalSegments) > 0) {
             $segment = array_pop($optionalSegments);
-            $optionalPath = self::joinPath($optionalPath, substr($segment, 0, -2) . '}');
+            $optionalPath = self::joinPath($optionalPath, sprintf('%s}', substr($segment, 0, -2)));
             $possiblePaths[] = $optionalPath;
         }
 
@@ -102,6 +102,6 @@ final class RoutePaths
 
     private static function joinPath(string $prefix, string $segment): string
     {
-        return $prefix === '' ? $segment : $prefix . '/' . $segment;
+        return $prefix === '' ? $segment : sprintf('%s/%s', $prefix, $segment);
     }
 }

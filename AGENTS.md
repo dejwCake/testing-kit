@@ -89,8 +89,7 @@ A change is done when phpcs, phpstan, phpmd and the test suite are green.
   `TestCase`, or `Functional\TestCase` when it calls `actingAs*`).
 - `Util` is deprecated and kept only for 1.x compatibility: it is built on swagger-php's
   `OpenApi\Annotations`, deprecated in swagger-php 7 and removed in 8, and nothing uses it. Its
-  phpmd complexity is accepted in `phpmd.baseline.xml` and its annotation deprecations are ignored
-  in `phpstan.neon`; don't change it, delete it in 2.0.
+  phpmd complexity is accepted in `phpmd.baseline.xml`; don't change it, delete it in 2.0.
 - `assertValidOpenApiResponseForRoute` prefixes `/` to Laravel's slash-less route URI.
 - Byte-stable snapshots need the frozen Carbon *and* the deterministic admin user (id 123); pin
   `created_by_admin_user_id` / `updated_by_admin_user_id` when several admins exist.

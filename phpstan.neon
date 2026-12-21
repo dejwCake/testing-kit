@@ -21,8 +21,5 @@ parameters:
         - ./tests
 
     ignoreErrors:
-        -
-            message: '#deprecated class OpenApi\\Annotations\\#'
-            path: src/OpenApi/Util.php
 
     excludePaths:
