@@ -67,4 +67,23 @@ final class AssertMatchesViewSnapshotTest extends TestCase
 
         $this->assertMatchesViewSnapshot($html);
     }
+
+    public function testNormalisesTheCopyrightYearInBothEncodings(): void
+    {
+        $html = <<<'HTML'
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+                <title>Snapshot</title>
+            </head>
+            <body>
+                <p>&copy; 2026 Entity</p>
+                <p>© 2027 Character</p>
+            </body>
+            </html>
+            HTML;
+
+        $this->assertMatchesViewSnapshot($html);
+    }
 }

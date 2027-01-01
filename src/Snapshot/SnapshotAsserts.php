@@ -97,7 +97,7 @@ trait SnapshotAsserts
         $mainContent = preg_replace('/(>\s*)#\d+(\s*[<])/', '$1#db-id-replaced-in-snapshot$2', $mainContent);
 
         // replace copyright year (rendered via PHP date('Y') which Carbon::setTestNow does not override)
-        $mainContent = preg_replace('/(&copy;\s+)\d{4}/', '$1YEAR-replaced-in-snapshot', $mainContent);
+        $mainContent = preg_replace('/((?:&copy;|©)\s+)\d{4}/', '$1YEAR-replaced-in-snapshot', $mainContent);
         $mainContent = $this->remove($mainContent, '#<script(.*)\@vite(.*)></script>#');
         $mainContent = $this->remove($mainContent, '#<link(.*)%5B::%5D(.*)>#');
         $mainContent = $this->remove($mainContent, '#<script(.*)/build/(.*)></script>#');
